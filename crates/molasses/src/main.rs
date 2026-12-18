@@ -1,0 +1,8 @@
+// Release builds run without a console window on Windows.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+use slint::ComponentHandle;
+
+fn main() -> Result<(), slint::PlatformError> {
+    molasses_ui::HelloWindow::new()?.run()
+}

@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+molasses-ui = { path = "crates/molasses-ui" }
+
+# Pinned exactly because i-slint-backend-testing must match the slint version.
+# Default features are off so no network-capable feature (live-preview, mcp, system-testing) is enabled (NFR-005).
+slint = { version = "=1.19.1", default-features = false, features = [
+    "std",
+    "compat-1-2",
+    "accessibility",
+    "backend-winit",
+    "renderer-femtovg",
+    "renderer-software",
+] }
+slint-build = "=1.19.1"
+i-slint-backend-testing = "=1.19.1"

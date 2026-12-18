@@ -1,0 +1,10 @@
+[package]
+name = "molasses"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+molasses-ui.workspace = true
+slint.workspace = true

@@ -1,0 +1,38 @@
+[advisories]
+yanked = "deny"
+
+[licenses]
+allow = [
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "ISC",
+    # Slint is used under its royalty-free license, which requires the attribution in README.md.
+    "LicenseRef-Slint-Royalty-free-2.0",
+    "MIT",
+    "Unicode-3.0",
+    "Zlib",
+]
+
+[bans]
+# Duplicate versions come from Slint's dependency graph and are outside this project's control.
+multiple-versions = "allow"
+# NFR-005: Molasses makes no network connections, so network-capable crates are banned.
+deny = [
+    { crate = "async-net", reason = "NFR-005" },
+    { crate = "h2", reason = "NFR-005" },
+    { crate = "httparse", reason = "NFR-005" },
+    { crate = "hyper", reason = "NFR-005" },
+    { crate = "native-tls", reason = "NFR-005" },
+    { crate = "openssl", reason = "NFR-005" },
+    { crate = "openssl-sys", reason = "NFR-005" },
+    { crate = "reqwest", reason = "NFR-005" },
+    { crate = "rustls", reason = "NFR-005" },
+    { crate = "socket2", reason = "NFR-005" },
+    { crate = "ureq", reason = "NFR-005" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
